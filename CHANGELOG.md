@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+* Bump the python-dependencies group with 3 updates. PR [#81](https://github.com/savannahostrowski/every-python/pull/81) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * Bump the github-actions group with 2 updates. PR [#78](https://github.com/savannahostrowski/every-python/pull/78) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * Bump the python-dependencies group with 5 updates. PR [#79](https://github.com/savannahostrowski/every-python/pull/79) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * Bump the python-dependencies group with 3 updates. PR [#77](https://github.com/savannahostrowski/every-python/pull/77) by [@dependabot[bot]](https://github.com/apps/dependabot).
