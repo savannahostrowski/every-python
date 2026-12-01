@@ -24,7 +24,7 @@ jobs:
             os: Linux
           - runner: windows-2022
             os: Windows
-          - runner: macos-14
+          - runner: macos-15
             os: macOS
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,9 +42,13 @@ jobs:
           sudo bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)" ./llvm.sh 21
           echo "$(llvm-config-21 --bindir)" >> $GITHUB_PATH
 
-      - name: Install LLVM (macOS)
+      - name: Install system dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install llvm@21
+        run: |
+          brew install llvm@21 openssl@3 pkgconf
+          # CPython 3.13.0 cannot build _ssl against OpenSSL 4.
+          openssl_pkgconfig="$(brew --prefix openssl@3)/lib/pkgconfig"
+          echo "PKG_CONFIG_PATH=$openssl_pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
 
       - name: Install LLVM (Windows)
         if: runner.os == 'Windows'
